@@ -1,11 +1,17 @@
-#include "Weapon.hpp"
+#include "Hero.hpp"
+#include <iostream>
+using namespace std;
 
 int main() {
-    Weapon stick;
-    Weapon sword("Épée courte", 12);
-    Weapon legendary("Lame du dragon", 999);
-    stick.display();
-    sword.display();
-    legendary.display();
+    Hero aria("Aria", 100, Weapon("Épée courte", 12));
+    Hero golem("Golem", 500, Weapon());
+    aria.display();
+    golem.display();
+
+    aria.takeDamage(30);
+    aria.display();
+    aria.takeDamage(-10);
+    aria.takeDamage(200);
+    cout << aria.getHealth() << " " << aria.isAlive() << endl;
     return 0;
 }
