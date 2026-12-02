@@ -1,0 +1,8 @@
+# Programmes compilés
+ardelune
+*.exe
+*.o
+*.out
+# Fichiers système
+.DS_Store
+.vscode/
