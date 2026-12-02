@@ -17,5 +17,8 @@ public:
     int getHealth() const;
     bool isAlive() const;
     void takeDamage(int amount);
+    void attack(Hero& target) const;
+    bool drinkPotion();
+    void equip(Weapon newWeapon);
     void display() const;
 };

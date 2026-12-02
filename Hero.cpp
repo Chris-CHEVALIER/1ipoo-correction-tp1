@@ -39,6 +39,35 @@ void Hero::takeDamage(int amount) {
     }
 }
 
+void Hero::attack(Hero& target) const {
+    cout << name << " frappe " << target.name << " avec " << weapon.getName()
+         << " : " << weapon.getDamage() << " dégâts." << endl;
+    target.takeDamage(weapon.getDamage());
+}
+
+bool Hero::drinkPotion() {
+    if (potions == 0) {
+        cout << name << " n'a plus de potion !" << endl;
+        return false;
+    }
+    if (health == maxHealth) {
+        cout << name << " est déjà en pleine forme." << endl;
+        return false;
+    }
+    potions--;
+    health = health + 30;
+    if (health > maxHealth) {
+        health = maxHealth;
+    }
+    cout << name << " boit une potion : " << health << "/" << maxHealth << " PV." << endl;
+    return true;
+}
+
+void Hero::equip(Weapon newWeapon) {
+    weapon = newWeapon;
+    cout << name << " s'équipe : " << weapon.getName() << "." << endl;
+}
+
 void Hero::display() const {
     cout << name << " – " << health << "/" << maxHealth << " PV – " << potions
          << " potion(s) – ";
